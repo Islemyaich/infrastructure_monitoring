@@ -1,6 +1,6 @@
 ﻿# InfraPulse — Surveillance intelligente des conteneurs
 
-**Présentation pour le cours NoSQL**
+**Présentation pour le cours NoSQL**  
 Étudiant(e) : … · Professeur : … · Date : …
 
 ---
@@ -181,17 +181,17 @@ Le backend détecte notamment une utilisation CPU ou mémoire élevée et un con
 
 ## Questions possibles du professeur
 
-**Pourquoi MongoDB plutôt qu’une base relationnelle ?**
+**Pourquoi MongoDB plutôt qu’une base relationnelle ?**  
 Le projet manipule des séries de mesures et des documents d’alerte, avec des lectures par période, des agrégations et une rétention temporelle. MongoDB propose directement des collections time series et permet un modèle document lisible. Une base relationnelle pourrait aussi convenir ; le choix dépend des besoins et du contexte.
 
-**Est-ce que MongoDB est sans schéma ?**
+**Est-ce que MongoDB est sans schéma ?**  
 Le schéma est flexible, mais les documents du projet suivent une structure définie dans le code et validée côté API avec Pydantic. « Flexible » ne veut donc pas dire « sans organisation ».
 
-**À quoi servent les index ?**
+**À quoi servent les index ?**  
 Ils réduisent le travail nécessaire pour retrouver des alertes selon les champs filtrés. L’index unique partiel assure aussi une règle métier : une seule alerte active par conteneur et type.
 
-**Qu’est-ce que l’agrégation ?**
+**Qu’est-ce que l’agrégation ?**  
 C’est un pipeline MongoDB qui filtre les documents, les regroupe et calcule des résultats comme une moyenne ou un maximum.
 
-**Que se passe-t-il si MongoDB est indisponible ?**
+**Que se passe-t-il si MongoDB est indisponible ?**  
 Le backend signale un état de santé dégradé et réessaie d’initialiser ses dépendances. La persistance et l’historique ne peuvent pas fonctionner tant que MongoDB n’est pas disponible.
