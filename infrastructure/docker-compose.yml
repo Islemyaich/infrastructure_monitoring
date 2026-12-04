@@ -1,0 +1,35 @@
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: infrapulse-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - infrapulse-mongodb-data:/data/db
+    restart: unless-stopped
+
+  server-1:
+    image: nginx:alpine
+    container_name: infrapulse-server-1
+    ports:
+      - "8081:80"
+    restart: unless-stopped
+
+  server-2:
+    image: redis:alpine
+    container_name: infrapulse-server-2
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  server-3:
+    image: python:3.12-slim
+    container_name: infrapulse-server-3
+    command: ["python", "-m", "http.server", "8000"]
+    ports:
+      - "8083:8000"
+    restart: unless-stopped
+
+volumes:
+  infrapulse-mongodb-data:
